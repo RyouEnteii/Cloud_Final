@@ -1,0 +1,14 @@
+cloud.local:53 {
+    hosts {
+        10.10.10.10 web-frontend-server.cloud.local
+        fallthrough
+    }
+    forward . /etc/resolv.conf
+    log
+    errors
+}
+.:53 {
+    forward . /etc/resolv.conf
+    log
+    errors
+}

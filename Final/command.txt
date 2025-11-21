@@ -1,0 +1,31 @@
+- tạo và check docker như trong tutorial:
+
+docker compose build --no-cache
+docker compose up -d
+docker compose ps
+
+- check server và api như trong tutorial:
+
+curl -I http://localhost:8080/
+curl -I http://localhost:8080/blog/
+curl http://localhost:8085/hello
+curl http://localhost/api/hello
+
+- check database: hiện ra bang như trong tutorial là được
+
+docker run -it --rm --network cloud-net mysql:8 sh -lc "mysql -h relational-database-server -uroot -proot -e \"USE minicloud; SHOW TABLES; SELECT * FROM notes;\""
+
+- Tương tự phần 4, 5, 7, 8, 9 làm như trong tutorial: 
+- Ở phần 8 thì url cho data source là http://monitoring-prometheus-server:9090, import node exporter bang cách import dashboard và nhập id 1860
+
+- Ở phần 6:
+docker exec -it application-backend-server sh
+apk update && apk add bind-tools
+nslookup web-frontend-server.cloud.local internal-dns-server
+
+-10:
+docker exec -it application-backend-server sh
+apk update && apk add iputils
+ping -c 3 web-frontend-server
+ping -c 3 relational-database-server
+ping -c 3 internal-dns-server
